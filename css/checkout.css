@@ -1,0 +1,199 @@
+body {
+    font-family: var(--font-main);
+    color: var(--color-light);
+    background-color: var(--color-dark-blue);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 80px 40px;
+    overflow-x: hidden;
+}
+
+.checkout-layout {
+    width: 100%; max-width: 1280px;
+    display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: start;
+}
+
+/* ===== ЛЕВАЯ КОЛОНКА: БИЛЕТ ===== */
+.ticket-wrapper { position: sticky; top: 40px; }
+.ticket-card {
+    background: #2A3D5E; border-radius: 24px; position: relative;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    mask-image: radial-gradient(circle at 0 60%, transparent 14px, black 15px),
+                radial-gradient(circle at 100% 60%, transparent 14px, black 15px);
+    -webkit-mask-image: radial-gradient(circle at 0 60%, transparent 14px, black 15px),
+                        radial-gradient(circle at 100% 60%, transparent 14px, black 15px);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+.ticket-image-wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 24px 24px 0 0; overflow: hidden; }
+.ticket-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ticket-image-overlay { position: absolute; inset: 0; background: linear-gradient(to top, #2A3D5E 0%, transparent 50%); }
+.ticket-info-overlay { position: absolute; bottom: 24px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; }
+.ticket-date { font-size: 14px; font-weight: 400; color: rgba(247, 245, 242, 0.8); }
+.ticket-title { font-size: 42px; font-weight: 500; line-height: 1; letter-spacing: -1px; text-transform: uppercase; color: var(--color-light); }
+.ticket-divider { height: 1px; width: 100%; border-top: 1px dashed rgba(247, 245, 242, 0.2); position: relative; }
+.ticket-details { padding: 30px 24px; display: flex; flex-direction: column; gap: 16px; }
+.ticket-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 400; }
+.ticket-seats { display: flex; gap: 16px; color: rgba(247, 245, 242, 0.8); }
+.ticket-price-wrap { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+
+/* ===== ПРАВАЯ КОЛОНКА: ФОРМА ===== */
+.checkout-form { display: flex; flex-direction: column; gap: 40px; padding-top: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(247, 245, 242, 0.6); transition: color 0.3s; margin-bottom: 20px; }
+.back-link:hover { color: var(--color-light); }
+.back-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.page-title { font-size: 36px; font-weight: 400; letter-spacing: -0.5px; text-transform: uppercase; margin-bottom: 30px; }
+
+.payment-block { display: flex; flex-direction: column; gap: 30px; }
+.payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.method-card {
+    background: transparent; border: 1px solid rgba(247, 245, 242, 0.2); border-radius: 16px;
+    padding: 24px; cursor: pointer; display: flex; flex-direction: column; gap: 12px;
+    position: relative; transition: all 0.3s ease; text-align: left;
+    color: var(--color-light); font-family: var(--font-main);
+}
+.method-card:hover { border-color: rgba(247, 245, 242, 0.4); }
+.method-card.active { border-color: var(--color-light); }
+.method-title { font-size: 16px; font-weight: 400; }
+.method-desc { font-size: 12px; color: rgba(247, 245, 242, 0.5); line-height: 1.4; }
+.method-check {
+    position: absolute; top: 20px; right: 20px; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--color-light); display: flex;
+    align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;
+}
+.method-check svg { width: 12px; height: 12px; stroke: var(--color-dark-blue); fill: none; stroke-width: 3; }
+.method-card.active .method-check { opacity: 1; }
+
+.card-form { display: none; flex-direction: column; gap: 20px; padding: 20px 0; animation: fadeIn 0.3s ease; }
+.card-form.active { display: flex; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; position: relative; }
+.form-label { font-family: var(--font-main); font-size: 13px; font-weight: 400; color: rgba(247, 245, 242, 0.85); }
+.form-input {
+    width: 100%; background: transparent; border: none;
+    border-bottom: 1px solid rgba(247, 245, 242, 0.4); color: var(--color-light);
+    font-family: var(--font-main); font-size: 14px; font-weight: 300;
+    padding: 6px 0 8px; outline: none; transition: border-color 0.3s ease;
+}
+.form-input:focus { border-bottom-color: var(--color-light); }
+.form-input::placeholder { color: rgba(247, 245, 242, 0.3); }
+.form-row-inline { display: flex; gap: 30px; width: 100%; }
+
+.checkbox-group { display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }
+.checkbox-label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 13px; color: rgba(247, 245, 242, 0.8); line-height: 1.4; user-select: none; }
+.checkbox-label input { display: none; }
+.checkbox-box {
+    width: 18px; height: 18px; border-radius: 4px;
+    border: 1px solid rgba(247, 245, 242, 0.3); display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s;
+}
+.checkbox-box svg { width: 12px; height: 12px; stroke: var(--color-dark-blue); fill: none; stroke-width: 3; opacity: 0; }
+.checkbox-label input:checked + .checkbox-box { background: var(--color-light); border-color: var(--color-light); }
+.checkbox-label input:checked + .checkbox-box svg { opacity: 1; }
+.checkbox-link { color: var(--color-hover); text-decoration: underline; text-underline-offset: 2px; transition: color 0.3s; }
+.checkbox-link:hover { color: var(--color-light); }
+
+.summary-footer {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 20px; padding-top: 30px; border-top: 1px solid rgba(247, 245, 242, 0.1);
+}
+.total-block { display: flex; flex-direction: column; gap: 10px; }
+.total-label { font-size: 13px; color: rgba(247, 245, 242, 0.6); }
+.total-price { font-size: 32px; font-weight: 500; }
+.booking-timer { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(247, 245, 242, 0.6); margin-bottom: 6px; }
+.booking-timer svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+.btn-submit {
+    background: transparent; color: var(--color-light);
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 40px;
+    padding: 18px 40px; font-size: 15px; font-weight: 400; cursor: pointer;
+    font-family: var(--font-main); transition: all 0.3s ease;
+}
+.btn-submit:hover { background: var(--color-hover); border-color: var(--color-hover); color: #ffffff; transform: scale(1.02); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+.modal {
+    position: fixed; inset: 0; background: rgba(26, 43, 76, 0.85);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: 20px;
+}
+.modal.active { opacity: 1; visibility: visible; }
+
+.modal-content {
+    background: var(--color-dark-blue); border: 1px solid rgba(247, 245, 242, 0.2);
+    border-radius: 24px; padding: 48px 40px; max-width: 460px; width: 100%;
+    text-align: center; transform: translateY(20px); transition: transform 0.3s ease;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+.modal.active .modal-content { transform: translateY(0); }
+
+.modal-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(217, 4, 41, 0.1); color: var(--color-hover);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px; border: 1px solid rgba(217, 4, 41, 0.3);
+}
+.modal-icon svg { width: 36px; height: 36px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.modal-title { font-size: 26px; font-weight: 500; letter-spacing: -0.5px; }
+.modal-text { font-size: 14px; color: rgba(247, 245, 242, 0.75); line-height: 1.6; }
+.modal-text strong { color: var(--color-light); font-weight: 500; }
+
+.modal-actions {
+    display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 20px;
+}
+
+.btn-modal {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 32px; border-radius: 40px; font-family: var(--font-main);
+    font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.3s ease;
+    border: none; width: 100%;
+}
+.btn-modal-primary { background: var(--color-light); color: var(--color-dark-blue); }
+.btn-modal-primary:hover { background: var(--color-hover); color: #fff; }
+
+.btn-modal-secondary { background: transparent; color: var(--color-light); border: 1px solid rgba(247, 245, 242, 0.3); }
+.btn-modal-secondary:hover { background: rgba(247, 245, 242, 0.1); border-color: var(--color-light); }
+
+.btn-modal svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 992px) {
+    .checkout-layout { grid-template-columns: 1fr; gap: 40px; }
+    .ticket-wrapper { position: static; max-width: 400px; margin: 0 auto; width: 100%; }
+    .summary-footer { flex-direction: column; align-items: stretch; gap: 20px; }
+    .btn-submit { width: 100%; text-align: center; }
+    .summary-footer > div:last-child { align-items: center !important; }
+}
+@media (max-width: 600px) {
+    body { padding: 30px 20px; }
+    .payment-methods { grid-template-columns: 1fr; }
+    .page-title { font-size: 28px; }
+    .ticket-title { font-size: 32px; }
+    .total-price { font-size: 26px; }
+    .modal-content { padding: 32px 24px; }
+    .form-row-inline { flex-direction: column; gap: 20px; }
+}
+
+/* Скрытый контейнер для PDF-билета */
+#pdf-template {
+    position: fixed;
+    left: -9999px;
+    top: -9999px;
+    width: 800px;
+    height: 400px;
+    background: #1A2B4C;
+    color: #F7F5F2;
+    font-family: 'Inter', sans-serif;
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

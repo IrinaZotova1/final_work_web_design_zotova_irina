@@ -1,0 +1,15 @@
+/* ===== Переменные и базовые стили ===== */
+:root {
+    --color-dark-blue: #1A2B4C;
+    --color-light: #F7F5F2;
+    --color-hover: #D90429;
+    --color-accent-red: #D92D20;
+    --color-gold: #D4AF37;
+    --font-main: 'Inter', sans-serif;
+    --text-grey: rgba(247, 245, 242, 0.6);
+    --border-soft: rgba(247, 245, 242, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+a { color: inherit; text-decoration: none; }
