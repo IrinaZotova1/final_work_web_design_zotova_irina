@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театр «Премьер» — Оформление заказа</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+    <div class="checkout-layout">
+        <!-- ЛЕВАЯ КОЛОНКА: БИЛЕТ -->
+        <div class="ticket-wrapper">
+            <div class="ticket-card">
+                <div class="ticket-image-wrap">
+                    <img src="img/foto2.jpg" alt="Алые паруса" onerror="this.style.background='#2A3D5E'; this.style.display='none';">
+                    <div class="ticket-image-overlay"></div>
+                    <div class="ticket-info-overlay">
+                        <span class="ticket-date" id="ticketDate">21 марта, 18:00</span>
+                        <h2 class="ticket-title">Алые паруса</h2>
+                    </div>
+                </div>
+                <div class="ticket-divider"></div>
+                <div class="ticket-details">
+                    <div class="ticket-row">
+                        <div class="ticket-seats" id="ticketSeats">
+                            <span>Ряд 3</span>
+                            <span>•</span>
+                            <span>Место 24</span>
+                        </div>
+                        <div class="ticket-price-wrap">
+                            <span id="ticketPrice">12 500 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: ФОРМА -->
+        <div class="checkout-form">
+            <div>
+                <a href="seats.html" class="back-link">
+                    <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Назад
+                </a>
+                <h1 class="page-title">Способ оплаты</h1>
+            </div>
+
+            <div class="payment-block">
+                <div class="payment-methods">
+                    <button type="button" class="method-card active" data-method="card">
+                        <div class="method-title">Банковская карта</div>
+                        <div class="method-desc">Платежи проводятся посредством сервиса АО Газпромбанк</div>
+                        <div class="method-check"><svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg></div>
+                    </button>
+                    <button type="button" class="method-card" data-method="sbp">
+                        <div class="method-title">СБП</div>
+                        <div class="method-desc">Оплата по QR-коду через приложение банка</div>
+                        <div class="method-check"><svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg></div>
+                    </button>
+                </div>
+
+                <div class="card-form active" id="cardForm">
+                    <div class="form-group">
+                        <label class="form-label" for="cardNumber">Номер карты</label>
+                        <input class="form-input" type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric">
+                    </div>
+                    <div class="form-row-inline">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="cardExpiry">Срок действия</label>
+                            <input class="form-input" type="text" id="cardExpiry" placeholder="ММ / ГГ" maxlength="7" inputmode="numeric">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="cardCvc">CVC / CVV</label>
+                            <input class="form-input" type="password" id="cardCvc" placeholder="•••" maxlength="4" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 10px;">
+                    <div class="form-group">
+                        <label class="form-label" for="buyerName">Покупатель *</label>
+                        <input class="form-input" type="text" id="buyerName" placeholder="Иванов Иван">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="buyerPhone">Номер телефона *</label>
+                        <input class="form-input" type="tel" id="buyerPhone" placeholder="+7 (900) 000-00-00">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="buyerEmail">Эл. почта *</label>
+                        <input class="form-input" type="email" id="buyerEmail" placeholder="primer@gmail.com">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="checkbox-box"><svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg></span>
+                        <span>Пришлите мне автоматическое напоминание за один рабочий день до начала спектакля</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span class="checkbox-box"><svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg></span>
+                        <span>Подписаться на рассылку</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked required>
+                        <span class="checkbox-box"><svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg></span>
+                        <span>Я прочитал(а) и согласен(на) с <a href="#" class="checkbox-link" onclick="return false;">Правилами покупки и возврата билетов</a></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="summary-footer">
+                <div class="total-block">
+                    <span class="total-label">Общая сумма:</span>
+                    <span class="total-price" id="totalPrice">12 500 ₽</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                    <div class="booking-timer">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span>Бронь билетов</span>
+                    </div>
+                    <span style="font-size: 20px; font-weight: 300; font-variant-numeric: tabular-nums; margin-bottom: 15px;" id="timerDisplay">15:00</span>
+                    <button type="submit" class="btn-submit" id="payBtn">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО УСПЕХА -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg>
+            </div>
+            <h2 class="modal-title">Билет оформлен!</h2>
+            <p class="modal-text">
+                Мы отправили электронный билет на почту <strong id="modalEmail">primer@gmail.com</strong>. 
+                Покажите QR-код на входе в театр.
+            </p>
+            
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-primary" id="downloadTicketBtn">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Скачать билет (PDF)
+                </button>
+                <a href="index.html" class="btn-modal btn-modal-secondary">
+                    Вернуться на главную
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- СКРЫТЫЙ ШАБЛОН ДЛЯ PDF -->
+    <div id="pdf-template">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <div style="font-size: 28px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">ТЕАТР ПРЕМЬЕР</div>
+                <div style="font-size: 12px; color: #D90429; letter-spacing: 2px; text-transform: uppercase;">Живое искусство</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 12px; color: rgba(247, 245, 242, 0.6);">КОД БРОНИ</div>
+                <div style="font-size: 20px; font-weight: 500; color: #D90429;" id="pdfBookingCode">PR-000000</div>
+            </div>
+        </div>
+        
+        <div style="height: 1px; background: #D90429; width: 100%; margin: 20px 0;"></div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <div style="font-size: 14px; color: rgba(247, 245, 242, 0.6); margin-bottom: 8px;">СПЕКТАКЛЬ</div>
+                <div style="font-size: 42px; font-weight: 600; text-transform: uppercase; letter-spacing: -1px; line-height: 1.1; margin-bottom: 24px;">АЛЫЕ ПАРУСА</div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div><span style="font-size: 14px; color: rgba(247, 245, 242, 0.6); display: inline-block; width: 100px;">Дата и время:</span> <span style="font-size: 16px; font-weight: 500;" id="pdfDate">21 марта, 18:00</span></div>
+                    <div><span style="font-size: 14px; color: rgba(247, 245, 242, 0.6); display: inline-block; width: 100px;">Места:</span> <span style="font-size: 16px; font-weight: 500;" id="pdfSeats">Ряд 3, Место 24</span></div>
+                    <div><span style="font-size: 14px; color: rgba(247, 245, 242, 0.6); display: inline-block; width: 100px;">Стоимость:</span> <span style="font-size: 16px; font-weight: 500;" id="pdfPrice">12 500 ₽</span></div>
+                    <div><span style="font-size: 14px; color: rgba(247, 245, 242, 0.6); display: inline-block; width: 100px;">Покупатель:</span> <span style="font-size: 16px; font-weight: 500;" id="pdfEmail">primer@gmail.com</span></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div id="pdfQR" style="background: #fff; padding: 10px; border-radius: 12px; width: 160px; height: 160px; display: flex; justify-content: center; align-items: center;"></div>
+                <div style="font-size: 10px; color: rgba(247, 245, 242, 0.5); margin-top: 10px;">Покажите QR на входе</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; font-size: 10px; color: rgba(247, 245, 242, 0.3); margin-top: auto;">
+            ул. Желябова, 22, Тверь (театральный зал, этаж 3) · +7 (900) 000-00-00 · thepremier.ru
+        </div>
+    </div>
+
+    <!-- Подключаем внешние библиотеки -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+
+    <!-- Подключение JS -->
+    <script src="js/checkout.js"></script>
+</body>
+</html>

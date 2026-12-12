@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театр «Премьер» — Главная</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+
+    
+	<link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+    <!-- ПРЕЛОАДЕР -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="loader-circle-wrap">
+                <svg class="loader-svg" viewBox="0 0 160 160">
+                    <circle class="loader-track" cx="80" cy="80" r="74" />
+                    <circle class="loader-progress" id="loaderProgress" cx="80" cy="80" r="74" />
+                    <g id="loaderStar" class="loader-star">
+                        <path d="M 0,-6 L 1.5,-1.5 L 6,0 L 1.5,1.5 L 0,6 L -1.5,1.5 L -6,0 L -1.5,-1.5 Z" />
+                    </g>
+                </svg>
+                <img src="img/logo.png" alt="Театр Премьер" class="preloader-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- КУРСОР-ПОДСКАЗКА -->
+    <div class="cursor-follower" id="cursorFollower">
+        <span>Подробнее</span>
+        <svg viewBox="0 0 24 24">
+            <line x1="5" y1="19" x2="19" y2="5" />
+            <polyline points="9 5 19 5 19 15" />
+        </svg>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-wrapper">
+        <section class="hero-section" id="heroSection">
+            <video id="bgVideo" autoplay loop muted playsinline class="video-bg">
+                <source src="video/video.mp4" type="video/mp4">
+            </video>
+            <div class="spotlight"></div>
+            <div class="dark-overlay"></div>
+            <div class="content-wrapper">
+                <header class="header">
+                    <a href="index.html" class="logo"><img src="img/logo.png" alt="Театр Премьер"></a>
+                    <nav class="nav">
+                        <a href="#events" class="nav-link">Афиша</a>
+                        <a href="#sliderTrack" class="nav-link">Репертуар</a>
+                        <a href="#about" class="nav-link">О театре</a>
+                        <a href="#" class="nav-link">Школа мюзикла</a>
+                        <a href="#" class="nav-link">Музыка ради мира</a>
+                        <a href="#certificate" class="nav-link">Подарочный сертификат</a>
+                    </nav>
+                    <div class="search-icon" aria-label="Поиск">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="mobileMenu" aria-expanded="false">
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 12h18M7 20h18"/></svg>
+                    </button>
+                </header>
+                <div class="hero-content">
+                    <h1 class="main-title" id="mainTitle">
+                        <span class="word-mask"><span class="word">Живой</span></span>
+                        <span class="word-mask"><span class="word">мост</span></span>
+                        <span class="word-mask"><span class="word">между</span></span>
+                        <span class="handwritten-wrap">
+                            <span class="handwritten">классической</span>
+                            <svg class="understroke" viewBox="0 0 200 12" preserveAspectRatio="none">
+                                <path d="M 2 8 Q 50 2, 100 6 T 198 5" />
+                            </svg>
+                        </span>
+                        <br>
+                        <span class="word-mask"><span class="word">традицией</span></span>
+                        <span class="word-mask"><span class="word">и</span></span>
+                        <span class="handwritten-wrap">
+                            <span class="handwritten" style="animation-delay: 1.5s;">авангардным</span>
+                            <svg class="understroke" viewBox="0 0 200 12" preserveAspectRatio="none" style="animation-delay: 2.3s;">
+                                <path d="M 2 6 Q 60 10, 120 4 T 198 7" />
+                            </svg>
+                        </span>
+                        <span class="word-mask"><span class="word">выражением</span></span>
+                    </h1>
+                    <div class="actions-row">
+                        <a class="btn-ticket" href="play.html">Купить билет</a>
+                        <button id="videoToggle" class="video-control" aria-label="Пауза/воспроизведение видео">
+                            <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                            <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <dialog class="mobile-menu" id="mobileMenu" aria-label="Меню">
+        <div class="mobile-menu-inner">
+            <div class="menu-header">
+                <a href="index.html" aria-label="Главная"><img src="img/logo.png" alt="Театр Премьер"></a>
+                <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню" autofocus>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+                </button>
+            </div>
+            <form class="menu-search" id="menuSearch" role="search">
+                <input type="search" aria-label="Поиск по меню" placeholder="Поиск">
+                <button type="submit" aria-label="Найти раздел">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="9" r="6"/><path d="m13 14 5 8"/></svg>
+                </button>
+            </form>
+            <nav class="menu-links" aria-label="Разделы сайта">
+                <a href="#events" aria-label="Афиша"><span class="menu-initial" aria-hidden="true">А</span><span class="menu-label">фиша</span></a>
+                <a href="#sliderTrack" aria-label="Репертуар"><span class="menu-initial" aria-hidden="true">Р</span><span class="menu-label">епертуар</span></a>
+                <a href="#about" aria-label="О театре"><span class="menu-initial" aria-hidden="true">О</span><span class="menu-label"> театре</span></a>
+                <a href="#" aria-label="Школа мюзикла"><span class="menu-initial" aria-hidden="true">Ш</span><span class="menu-label">кола мюзикла</span></a>
+                <a href="#" aria-label="Музыка ради мира"><span class="menu-initial" aria-hidden="true">М</span><span class="menu-label">узыка ради мира</span></a>
+                <a href="#certificate" aria-label="Сертификат"><span class="menu-initial" aria-hidden="true">С</span><span class="menu-label">ертификат</span></a>
+            </nav>
+            <p class="menu-empty" role="status" hidden>Раздел не найден</p>
+        </div>
+    </dialog>
+
+    <!-- БЛОК «О ТЕАТРЕ» + «БЛИЖАЙШИЕ СПЕКТАКЛИ» -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-header">
+                <h2 class="about-title"><span class="about-title-hand">О</span> театре</h2>
+            </div>
+            <p class="about-text">
+                Театр «Премьер» — это феномен, где уважение классической
+                школе встречается со смелостью художественного поиска.
+                Мы создаем театр, который говорит на языке сегодняшнего
+                дня, оставаясь верным глубине и честности перед человеком
+                и временем
+            </p>
+            <a href="#" class="about-link">
+                Узнать больше о театре
+                <svg viewBox="0 0 24 24" class="arrow-icon"><line x1="5" y1="19" x2="19" y2="5" /><polyline points="9 5 19 5 19 15" /></svg>
+            </a>
+            <div class="events-header" id="events">
+                <h2 class="events-title">Ближайшие <span class="events-title-hand">спектакли</span></h2>
+            </div>
+
+            <article class="featured-event" id="afisha" aria-labelledby="featuredTitle">
+                <a href="play.html" class="featured-image-wrap">
+                    <img src="img/foto2.jpg" alt="Сцена из мюзикла «Алые паруса»" class="featured-image">
+                    <div class="featured-overlay" aria-hidden="true"></div>
+                    <div class="featured-badges">
+                        <span class="badge">премьера!</span>
+                        <span class="badge">мюзикл</span>
+                    </div>
+                </a>
+                <h3 class="featured-title" id="featuredTitle">Алые паруса</h3>
+                <span class="featured-date">15.11 19:00</span>
+                <p class="featured-credits">
+                    режиссёр: А. Коряков<br>
+                    музыка: Ю. Ковалькова<br>
+                    хореография: А. Морозов
+                </p>
+                <a href="play.html" class="btn-ticket-small featured-ticket">Купить билет</a>
+            </article>
+            <div class="season-label">35 сезон</div>
+            <div class="slider-wrapper">
+                <button class="slider-btn slider-btn-prev" id="sliderPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" /></svg></button>
+                <div class="slider-track" id="sliderTrack" tabindex="0" aria-label="Репертуар">
+                    <article class="event-card">
+                        <a href="play.html" class="event-image-wrap" data-cursor="true"><img src="img/foto1.jpg" alt="За закрытыми дверями" class="event-image"><span class="badge">драма</span></a>
+                        <h3 class="event-title">За закрытыми дверями</h3>
+                        <div class="event-date"><span>21.11</span> <span>19:00</span></div>
+                        <a href="play.html" class="btn-ticket-small">Купить билет</a>
+                    </article>
+                    <article class="event-card">
+                        <a href="play.html" class="event-image-wrap" data-cursor="true"><img src="img/foto3.jpg" alt="Проданный смех" class="event-image"><span class="badge">мюзикл</span></a>
+                        <h3 class="event-title">Проданный смех</h3>
+                        <div class="event-date"><span>29.11</span> <span>19:00</span></div>
+                        <a href="play.html" class="btn-ticket-small">Купить билет</a>
+                    </article>
+                    <article class="event-card">
+                        <a href="play.html" class="event-image-wrap" data-cursor="true"><img src="img/foto5.jpg" alt="Вам и не снилось" class="event-image"><span class="badge">мюзикл</span></a>
+                        <h3 class="event-title">Вам и не снилось</h3>
+                        <div class="event-date"><span>04.12</span> <span>19:00</span></div>
+                        <a href="play.html" class="btn-ticket-small">Купить билет</a>
+                    </article>
+                    <article class="event-card">
+                        <a href="play.html" class="event-image-wrap" data-cursor="true"><img src="img/foto4.jpg" alt="Боинг-Боинг" class="event-image"><span class="badge">комедия</span></a>
+                        <h3 class="event-title">Боинг-Боинг</h3>
+                        <div class="event-date"><span>06.12</span> <span>19:00</span></div>
+                        <a href="play.html" class="btn-ticket-small">Купить билет</a>
+                    </article>
+                    <article class="event-card">
+                        <a href="play.html" class="event-image-wrap" data-cursor="true"><img src="img/foto6.jpg" alt="Удача по скрипке" class="event-image"><span class="badge">балет</span></a>
+                        <h3 class="event-title">Удача по скрипке</h3>
+                        <div class="event-date"><span>12.12</span> <span>19:00</span></div>
+                        <a href="play.html" class="btn-ticket-small">Купить билет</a>
+                    </article>
+                </div>
+                <button class="slider-btn slider-btn-next" id="sliderNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" /></svg></button>
+            </div>
+            <div class="more-events">
+                <a href="#" class="more-events-link">Ещё спектакли <svg viewBox="0 0 24 24" class="arrow-icon"><line x1="5" y1="19" x2="19" y2="5" /><polyline points="9 5 19 5 19 15" /></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК «КУПИЛИ БИЛЕТ?» -->
+    <section class="visit-section" id="visit">
+        <div class="visit-container">
+            <div class="visit-header">
+                <h2 class="visit-title">Купили <span class="visit-title-hand">билет?</span></h2>
+                <p class="visit-subtitle">Спланируйте заранее свой визит к нам</p>
+            </div>
+            <div class="visit-grid">
+                <div class="visit-card visit-card-1">
+                    <div class="visit-card-num">01</div>
+                    <h3 class="visit-card-title">Как добраться?</h3>
+                    <p class="visit-card-text">Мы находимся в центре Твери. Удобный подъезд, парковка рядом. Схема проезда и остановки общественного транспорта</p>
+                </div>
+
+                <div class="visit-card-2">
+                    <div class="visit-card-cut-wrap">
+                        <div class="visit-card-cut">
+                            <div class="visit-card-num">02</div>
+                            <h3 class="visit-card-title">Доступная среда</h3>
+                            <p class="visit-card-text">Театр оборудован для маломобильных гостей. Специальные места в зрительном зале и помощь наших сотрудников</p>
+                        </div>
+                    </div>
+                    <div class="visit-card-arrow">
+                        <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19" /><polyline points="15 19 5 19 5 9" /></svg>
+                    </div>
+                </div>
+
+                <div class="visit-photo">
+                    <span class="visit-photo-label">Ваш вечер начинается здесь</span>
+                    <img src="img/zal.jpg" alt="Зрительный зал театра">
+                </div>
+
+                <div class="visit-card visit-card-3">
+                    <div class="visit-card-num">03</div>
+                    <h3 class="visit-card-title">Визит в театр</h3>
+                    <p class="visit-card-text">Правила посещения, работа гардероба и буфета, можно ли с детьми и как сделать фото на память</p>
+                </div>
+
+                <div class="visit-card visit-card-4" id="certificate">
+                    <div class="visit-card-num">04</div>
+                    <h3 class="visit-card-title">Подарочный сертификат</h3>
+                    <p class="visit-card-text">Не знаете, что подарить? Подарите эмоции. Сертификат на любой спектакль нашего театра</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК НОВОСТИ -->
+    <section class="news-section">
+        <div class="news-container">
+            <div class="news-info">
+                <h2 class="news-title">Новости</h2>
+                <p class="news-subtitle">Все самые актуальные новости о нашем театре!</p>
+
+                <a href="#" class="btn-more-news">
+                    Еще новости
+                    <svg viewBox="0 0 24 24" class="arrow-icon">
+                        <line x1="5" y1="19" x2="19" y2="5" />
+                        <polyline points="9 5 19 5 19 15" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="news-list">
+                <a href="#" class="news-item">
+                    <div class="news-date">12.05.2026</div>
+                    <div class="news-text">Премьера спектакля «Гроза»: билеты уже в продаже</div>
+                    <div class="news-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="news-item">
+                    <div class="news-date">10.05.2026</div>
+                    <div class="news-text">Театр «Премьер» открывает новый сезон «Свои»</div>
+                    <div class="news-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="news-item">
+                    <div class="news-date">05.05.2026</div>
+                    <div class="news-text">Мастер-класс по сценической речи для юных актеров</div>
+                    <div class="news-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="news-item">
+                    <div class="news-date">28.04.2026</div>
+                    <div class="news-text">Закулисье: как создаются декорации к «Вишневому саду»</div>
+                    <div class="news-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="news-item">
+                    <div class="news-date">20.04.2026</div>
+                    <div class="news-text">Гастроли в Москве: театр представит три постановки</div>
+                    <div class="news-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="news-item">
+                    <div class="news-date">15.04.2026</div>
+                    <div class="news-text">Встреча с режиссером: обсуждение новой концепции</div>
+                    <div class="news-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЕГУЩАЯ СТРОКА -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span>Мы создаём этот мир своими руками</span>
+            <span>Каждый шов и луч света - результат работы команды</span>
+            <span>Мы создаём этот мир своими руками</span>
+            <span>Каждый шов и луч света - результат работы команды</span>
+        </div>
+    </div>
+
+    <!-- НОВЫЙ БЛОК: ЗАКУЛИСЬЕ -->
+    <section class="backstage-section" id="backstage">
+    <div class="backstage-container">
+        <div class="backstage-header">
+            <h2 class="backstage-title">Закулисье</h2>
+            <p class="backstage-subtitle">Как рождается искусство</p>
+        </div>
+
+        <div class="backstage-grid" id="backstageGrid">
+            <div class="backstage-image-card">
+                <div class="backstage-image-wrap">
+                    <img src="img/repetition.png" alt="Репетиция в театре">
+                </div>
+                <div class="backstage-image-caption">
+                    именно в этих стенах<br>
+                    рождается то, что вы увидите<br>
+                    на сцене
+                </div>
+            </div>
+
+            <div class="backstage-text-content">
+                <div class="backstage-text-block">
+                    Театр начинается не с вешалки, а с пустого зала. Когда нет зрителей, нет костюмов и декораций — остаются только люди и текст. Это время, когда мы ищем правду.
+                </div>
+                <div class="backstage-text-block">
+                    Мы пробуем, ошибаемся и снова пробуем. Каждая репетиция — это шаг в неизвестность, попытка поймать ту самую интонацию, которая заставит зал затаить дыхание.
+                </div>
+                <div class="backstage-text-block small">
+                    Мы не боимся экспериментировать. Ведь именно в этих стенах рождается то, что вы увидите на сцене.
+                </div>
+            </div>
+        </div>
+
+        <div class="backstage-bottom-grid" id="backstageBottomGrid">
+            <div class="backstage-bottom-text">
+                Так начинается наше <br> сотрудничество –
+                с создания <span class="handwritten handwritten-underline">пространства</span><br>
+                которое напоминает нам<br>
+                не только о стенах нашего театра, <br>но и о <span class="handwritten handwritten-underline">душе</span><br>
+                каждого, кто выходит на сцену.
+            </div>
+
+            <div class="backstage-bottom-image-card">
+                <div class="backstage-image-wrap">
+                    <img src="img/dance.png" alt="Танцующие актеры на сцене">
+                </div>
+                <div class="backstage-image-caption">
+                    именно в этих стенах<br>
+                    рождается то, что вы увидите<br>
+                    на сцене
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК: МАГИЯ КОСТЮМА -->
+        <section class="magic-section" id="magic">
+            <div class="magic-container">
+                <div class="magic-grid">
+                    <div class="magic-image-card">
+                        <div class="magic-image-wrap">
+                            <img src="img/costumes.png" alt="Магия костюма">
+                        </div>
+                        <div class="magic-image-caption">
+                            Наш театр – это лаборатория, где мы<br>
+                            все вместе создаем магию
+                        </div>
+                    </div>
+
+                    <div class="magic-text-content">
+                        <h3 class="magic-title">Магия костюма</h3>
+                        <p class="magic-text">
+                            Мы создаем этот мир своими руками.<br>
+                            Каждый шов, каждая деталь декорации,<br>
+                            каждый луч света — это результат работы<br>
+                            нашей команды. Мы не просто ставим<br>
+                            спектакли. Мы создаем пространство,<br>
+                            в котором хочется остаться.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="backstage-stamp">
+                    <svg viewBox="0 0 220 220">
+                        <defs>
+                            <path id="circlePath" d="M 110, 110 m -85, 0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0" />
+                        </defs>
+                        <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(247,245,242,0.5)" stroke-width="1.5"/>
+                        <circle cx="110" cy="110" r="75" fill="none" stroke="rgba(247,245,242,0.3)" stroke-width="1.5"/>
+                        <text fill="rgba(247,245,242,0.9)" font-family="Inter, sans-serif" font-size="13" letter-spacing="3">
+                            <textPath href="#circlePath" startOffset="0%">
+                                ТЕАТР ПРЕМЬЕР ✦ ЖИВОЕ ИСКУССТВО ✦ ТЕАТР ПРЕМЬЕР ✦ ЖИВОЕ ИСКУССТВО ✦
+                            </textPath>
+                        </text>
+                        <g transform="translate(110, 110)" fill="rgba(247,245,242,0.6)">
+                            <path d="M 0,-12 L 3,-3 L 12,0 L 3,3 L 0,12 L -3,3 L -12,0 L -3,-3 Z" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+    <!-- БЛОК ФОРМЫ «ОСТАЛИСЬ ВОПРОСЫ?» -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 class="contact-title">
+                        Остались <span class="contact-title-hand">вопросы?</span>
+                    </h2>
+                    <p class="contact-text">
+                        Напишите нам, и мы обязательно ответим в
+                        ближайшее время.
+                    </p>
+                </div>
+
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-row form-row-top">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Почта</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Телефон</label>
+                            <input type="tel" id="phone" name="phone" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label for="message" class="form-label">Ваше сообщение</label>
+                            <input type="text" id="message" name="message" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-submit-row">
+                        <button type="submit" class="btn-submit">Отправить</button>
+                        <span class="submit-arrow">
+                            <svg viewBox="0 0 24 24" class="arrow-icon"><line x1="5" y1="19" x2="19" y2="5" /><polyline points="9 5 19 5 19 15" /></svg>
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col footer-col-brand">
+                    <a href="index.html" class="footer-logo">
+                        <img src="img/logo.png" alt="Театр Премьер">
+                    </a>
+                    <p class="footer-brand-name">
+                        Творческое объединение<br>
+                        «Премьер»
+                    </p>
+                    <p class="footer-address">
+                        ул. Желябова, 22, Тверь<br>
+                        (театральный зал, этаж 3)
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Афиша и билеты</h3>
+                    <ul class="footer-list">
+                        <li><a href="#">История</a></li>
+                        <li><a href="#">Труппа</a></li>
+                        <li><a href="#">Люди театра</a></li>
+                        <li><a href="#">Режиссёр</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Зрителям</h3>
+                    <ul class="footer-list">
+                        <li><a href="#">Подарочный сертификат</a></li>
+                        <li><a href="#">Акции и скидки</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Контакты</h3>
+                    <ul class="footer-list footer-contacts">
+                        <li><a href="tel:+79000000000">+7 (900) 000 00 00</a></li>
+                        <li><a href="mailto:premier_theatre@mail.ru">premier_theatre@mail.ru</a></li>
+                        <li><a href="https://thepremier.ru">thepremier.ru</a></li>
+                    </ul>
+
+                    <h3 class="footer-heading footer-heading-social">Соцсети</h3>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Telegram" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="VK" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.272 2.389z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <span class="copyright-icon">©</span> 1994-2026 Театр «Премьер»
+                </div>
+                <a href="#" class="footer-map-link">Карта</a>
+            </div>
+        </div>
+    </footer>
+	    <!-- МОДАЛЬНОЕ ОКНО: СООБЩЕНИЕ ОТПРАВЛЕНО -->
+    <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6"></polyline></svg>
+            </div>
+            <h2 class="modal-title" id="contactModalTitle">Сообщение отправлено!</h2>
+            <p class="modal-text">
+                Спасибо, <strong id="contactModalName">друг</strong>! Мы получили ваше сообщение
+                и ответим на указанную почту в ближайшее время.
+            </p>
+
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-primary" id="contactModalOk" type="button">
+                    Отлично
+                </button>
+                <button class="btn-modal btn-modal-secondary" id="contactModalClose" type="button">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+	<!-- Подключение JS -->
+    <script src="js/index.js"></script>
+
+    <script src="js/interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Выбор мест — Театр «Премьер»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/seats.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <a href="play.html" class="nav-back">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Назад
+        </a>
+        <a href="index.html" class="header-logo">
+            <img src="img/logo.png" alt="Театр Премьер" onerror="this.style.display='none'">
+        </a>
+    </header>
+
+    <div class="main-layout">
+        <section class="hall-section">
+            <div class="hall-toolbar">
+                <div class="price-filters" id="priceFilters">
+                    <div class="price-filter" data-price="700"><div class="dot"></div> 700 ₽ (Партер)</div>
+                    <div class="price-filter" data-price="500"><div class="dot"></div> 500 ₽ (Балкон)</div>
+                    <div class="price-filter" data-price="350"><div class="dot"></div> 350 ₽ (Льготный)</div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-icon free"></div> Свободно</div>
+                    <div class="legend-item"><div class="legend-icon selected"></div> Выбрано</div>
+                    <div class="legend-item"><div class="legend-icon taken"></div> Занято</div>
+                    <div class="legend-item"><div class="legend-icon limited"></div> Льготный</div>
+                </div>
+            </div>
+
+            <div class="hall-zoom-container" id="zoomContainer">
+                <div class="hall-map" id="hallMap">
+                    <div class="stage">Сцена</div>
+                    <div class="parterre" id="parterre"></div>
+                    <div class="balcony">
+                        <div class="balcony-side" id="balconyLeft"></div>
+                        <div class="balcony-side" id="balconyRight"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomIn" aria-label="Приблизить">+</button>
+                <button class="zoom-btn" id="zoomOut" aria-label="Отдалить">−</button>
+            </div>
+        </section>
+
+        <section class="checkout-section">
+            <div class="checkout-header">
+                <h1 class="h1">Выбор мест</h1>
+                <div class="event-info" id="eventInfo">
+                    Спектакль: «Алые паруса»<br>
+                    <span id="selectedDateText">21 марта, 18:00</span> · Основная сцена
+                </div>
+            </div>
+
+            <div class="date-picker-wrap">
+                <div class="date-picker">
+                    <div class="date-btn" data-date-key="2026-03-18" data-date="18 марта" data-time="19:00">
+                        <span class="day">Ср</span><span class="num">18</span><span class="time">19:00</span>
+                    </div>
+                    <div class="date-btn" data-date-key="2026-03-19" data-date="19 марта" data-time="19:00">
+                        <span class="day">Чт</span><span class="num">19</span><span class="time">19:00</span>
+                    </div>
+                    <div class="date-btn active" data-date-key="2026-03-21" data-date="21 марта" data-time="18:00">
+                        <span class="day">Сб</span><span class="num">21</span><span class="time">18:00</span>
+                    </div>
+                    <div class="date-btn" data-date-key="2026-03-22" data-date="22 марта" data-time="18:00">
+                        <span class="day">Вс</span><span class="num">22</span><span class="time">18:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tickets-area">
+                <div class="step-title">Выберите места</div>
+                <div class="tickets-list" id="ticketsList">
+                    <span class="empty-tickets">Места не выбраны</span>
+                </div>
+                <div class="summary-text" id="selectedInfo">Выбрано мест: 0 · Сумма: 0 ₽</div>
+                <div class="booking-timer" id="bookingTimer">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    Места зарезервированы на <span id="timerMin">15</span>:<span id="timerSec">00</span>
+                </div>
+            </div>
+
+            <div class="checkout-footer">
+                <div class="summary-line">
+                    <div class="summary-text" id="footerSummaryText">Места не выбраны</div>
+                    <div class="summary-total" id="footerTotal">0 ₽</div>
+                </div>
+                <button class="btn-primary" id="payBtn" disabled>Перейти к оплате</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast">Это место уже занято</div>
+    <div class="seat-tooltip" id="seatTooltip">
+        <div class="tooltip-title" id="tooltipTitle">Ряд 2 · Место 14</div>
+        <div class="tooltip-sub">
+            <span id="tooltipSector">Партер</span>
+            <span class="tooltip-price" id="tooltipPrice">700 ₽</span>
+        </div>
+        <div class="tooltip-status" id="tooltipStatus">Свободно</div>
+    </div>
+
+    <!-- Подключение JS -->
+    <script src="js/seats.js"></script>
+</body>
+</html>

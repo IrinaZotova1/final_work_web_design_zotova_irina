@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Алые паруса» — Театр «Премьер»</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- ЛЕВАЯ КОЛОНКА: МЕДИА -->
+        <div class="media-column">
+            <div class="media-stage" id="mediaStage">
+                <video class="media-bg active" id="mediaVideo"
+                       autoplay muted loop playsinline poster="foto2.jpg">
+                    <source src="video/video_alie_parusa.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+                <img class="media-bg" src="img/foto2.jpg" alt="Сцена из спектакля"
+                     onerror="this.style.background='#2A3D5E'; this.style.display='none';">
+                <img class="media-bg" src="img/foto7.jpg" alt="Сцена из спектакля"
+                     onerror="this.style.background='#2A3D5E'; this.style.display='none';">
+            </div>
+
+            <div class="media-overlay"></div>
+
+            <div class="media-controls" id="mediaControls">
+                <div class="media-indicator active" data-index="0" role="button" aria-label="Слайд 1"></div>
+                <div class="media-indicator" data-index="1" role="button" aria-label="Слайд 2"></div>
+                <div class="media-indicator" data-index="2" role="button" aria-label="Слайд 3"></div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: КОНТЕНТ -->
+        <div class="content-column">
+            <a href="index.html#sliderTrack" class="nav-back">← Назад</a>
+
+            <h1 class="h1">Алые <br> паруса</h1>
+
+            <div class="subtitle">
+                <span>Мюзикл по повести Александра Грина</span>
+                <span>Постановка театра «Премьер» и Школы мюзикла</span>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <span class="meta-label">Продолжительность</span>
+                    <span class="meta-value">2 ч 10 мин</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Возраст</span>
+                    <span class="meta-value">6+</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Площадка</span>
+                    <span class="meta-value">Основная сцена</span>
+                </div>
+            </div>
+
+            <div class="timing-block">
+                <div class="timing-line">
+                    <div class="timing-track"></div>
+                    <div class="timing-point"><span>1</span><span>акт</span></div>
+                    <div class="timing-point"><span>антракт</span><span>30 мин</span></div>
+                    <div class="timing-point"><span>2</span><span>акт</span></div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h2 class="section-title">Описание</h2>
+                <div class="description">
+                    <p>«Алые паруса» — это мюзикл о девочке Ассоль, которая выросла в маленьком приморском городке и всю жизнь верила в сказку, рассказанную ей старым собирателем легенд Эглем. Она ждала корабль под алыми парусами, и однажды он пришёл.</p>
+                    <p>Спектакль соединяет живую музыку, вокал, хореографию и сценические эффекты. В постановке участвуют артисты Школы мюзикла — от самых юных воспитанников до опытных исполнителей.</p>
+                </div>
+            </div>
+
+            <div class="section-block" style="border-bottom: none; margin-bottom: 20px;">
+                <h2 class="section-title">Исполнители</h2>
+                <div class="cast-list">
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor6.jpg" alt="Ассоль"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Ассоль</span>
+                            <span class="cast-name">Полина Устинова</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor8.jpg" alt="Грей"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Грей</span>
+                            <span class="cast-name">Александр Сазонов</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor10.jpg" alt="Эгль"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Эгль</span>
+                            <span class="cast-name">Олег Немберг</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor1.jpg" alt="Хин Меннерс"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Хин Меннерс</span>
+                            <span class="cast-name">Алексей Морозов</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor7.jpg" alt="Лонгрен"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Лонгрен</span>
+                            <span class="cast-name">Влад Иванов</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor9.jpg" alt="Ассоль в детстве"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Ассоль в детстве</span>
+                            <span class="cast-name">Ксения Гришакова</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor2.jpg" alt="Меннерс Старший"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Меннерс Старший</span>
+                            <span class="cast-name">Алишер Усманов</span>
+                        </div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-avatar"><img src="img/actor4.jpg" alt="Лили Грэй"></div>
+                        <div class="cast-info">
+                            <span class="cast-role">Лили Грэй</span>
+                            <span class="cast-name">Евгения Шамарина</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item active">
+                <div class="accordion-header">
+                    <span>Постановщики</span>
+                    <span class="accordion-icon">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <div class="credits-row"><span>Режиссёр-постановщик</span><span>А. Коряков</span></div>
+                        <div class="credits-row"><span>Музыкальный руководитель</span><span>Ю. Ковалькова</span></div>
+                        <div class="credits-row"><span>Хореография</span><span>А. Морозов</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ С ДАТАМИ -->
+    <div class="bottom-bar">
+        <div class="date-selector" id="dateSelector">
+            <div class="date-month">Март</div>
+
+            <!-- data-date должен совпадать с data-date-key в seats.html -->
+            <div class="date-item" data-date="2026-03-18" data-time="19:00">
+                <span class="date-day">Ср</span>
+                <span class="date-num">18</span>
+                <span class="date-time">19:00</span>
+            </div>
+            <div class="date-item" data-date="2026-03-19" data-time="19:00">
+                <span class="date-day">Чт</span>
+                <span class="date-num">19</span>
+                <span class="date-time">19:00</span>
+            </div>
+            <div class="date-item active" data-date="2026-03-21" data-time="18:00">
+                <span class="date-day">Сб</span>
+                <span class="date-num">21</span>
+                <span class="date-time">18:00</span>
+            </div>
+            <div class="date-item" data-date="2026-03-22" data-time="18:00">
+                <span class="date-day">Вс</span>
+                <span class="date-num">22</span>
+                <span class="date-time">18:00</span>
+            </div>
+        </div>
+
+        <a href="seats.html?date=2026-03-21&time=18:00" class="btn" id="buyBtn">Купить билет</a>
+    </div>
+
+    <!-- Подключение JS -->
+    <script src="js/play.js"></script>
+</body>
+</html>
